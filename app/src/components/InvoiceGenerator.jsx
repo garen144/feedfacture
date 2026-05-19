@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import Icon from "./Icon";
-import InvoicePreview from "./InvoicePreview";
 import { useRCLookup, RCDetailModal } from "../hooks/useRCLookup";
 import { fmt, numberToFrench, getNextInvoiceNumber, makeId } from "../utils";
 

@@ -1,12 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import ClientManager from "./components/ClientManager";
 import ProductManager from "./components/ProductManager";
 import CompanySettings from "./components/CompanySettings";
 import InvoiceGenerator from "./components/InvoiceGenerator";
-import InvoicePreview from "./components/InvoicePreview";
 import { ToastContainer, useToast } from "./components/Toast";
+
+const InvoicePreview = lazy(() => import("./components/InvoicePreview"));
 import { loadClients, saveClients, loadInvoices, saveInvoices, loadProducts, saveProducts, loadSeller, saveSeller, INITIAL_CLIENTS, INITIAL_PRODUCTS, SELLER } from "./utils";
 
 export default function App() {
@@ -145,7 +146,9 @@ export default function App() {
                         />
                     )}
                     {page === "preview" && viewingInvoice && (
-                        <InvoicePreview invoice={viewingInvoice} seller={seller} onBack={() => { setPage("dashboard"); setViewingInvoice(null); }} />
+                        <Suspense fallback={<div style={{padding:40,textAlign:"center",color:"#888"}}>Chargement de l'aperçu…</div>}>
+                            <InvoicePreview invoice={viewingInvoice} seller={seller} onBack={() => { setPage("dashboard"); setViewingInvoice(null); }} />
+                        </Suspense>
                     )}
                 </main>
             </div>
