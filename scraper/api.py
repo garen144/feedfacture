@@ -151,7 +151,7 @@ def health():
         "service": "feedfacture-rc-api",
         "version": "3.0.0",
         "engine": "requests (no browser)",
-        "authenticated": sess._logged_in,
+        "authenticated": sess.session_manager._logged_in,
     }
 
 
